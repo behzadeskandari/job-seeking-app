@@ -1,0 +1,43 @@
+<!-- term-section.component.html -->
+<div class="terms-container">
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-container">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>شرایط و ضوابط بارگزاری...</p>
+    </div>
+
+    <!-- Content -->
+    <div *ngIf="!isLoading && response" class="terms-content"  dir="rtl">
+      <mat-card class="terms-header-card">
+        <mat-card-header>
+          <mat-card-title class="pad-1 color-gery">شرایط و ضوابط</mat-card-title>
+          <mat-card-subtitle>اخرین بروز رسانی : {{ response.lastUpdated }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p>ورژن: {{ response.version }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <div class="sections-container">
+        <mat-card *ngFor="let section of response.sections" class="section-card">
+          <mat-card-header>
+            <mat-card-title class="pad-1 color-gery">{{ section.title }}</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="section-content" [innerHTML]="sanitizer.bypassSecurityTrustHtml(section.content)"></div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+    <div class="sections-container">
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="!isLoading && !response" class="error-container">
+      <mat-card class="error-card">
+        <mat-card-content>
+          <p>مشل در فراخوانی اطلاعات.</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>

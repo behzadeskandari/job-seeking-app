@@ -1,1 +1,39 @@
 /* You can add global styles to this file, and also import other style files */
+html, body {
+  padding: 0;
+  margin: 0;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)
+}
+body { margin: 0; font-family: 'IRANSans', "Helvetica Neue", sans-serif;
+   background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+
+}
+
+
+* {
+  font-family: "IRANSans", sans-serif !important;
+  box-sizing: border-box;
+}
+a{
+  text-decoration: none;
+  text-underline-position: unset;
+  text-decoration: none !important;
+}
+a:hover{
+  text-decoration: none;
+  text-underline-position: unset;
+      text-decoration: none !important;
+}
+
+.mat-mdc-menu-panel{
+  overflow: none !important;
+}
+// Ensure Material Icons use the correct font
+.mat-icon {
+  font-family: "Material Icons" !important;
+  font-style: normal !important;
+  font-weight: normal !important;
+}
+html, body {
+ // height: 100%;
+}

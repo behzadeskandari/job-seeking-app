@@ -1,0 +1,116 @@
+ <!-- *ngIf="!isloggedIn && !isStaff || !isUser" -->
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Top section with "Show More" button -->
+    <div class="footer-show-more">
+      <button class="show-more-btn">
+        <span>مشاهده بیشتر</span>
+        <i class="arrow-down"></i>
+      </button>
+    </div>
+
+    <!-- Main footer content -->
+    <div class="footer-content">
+      <!-- Column 1: کارجویان -->
+      <div class="footer-column">
+        <h3 class="footer-heading">کارجویان</h3>
+        <ul class="footer-links">
+          <li><a [routerLink]="['user-panel/resume-builder']">رزومه ساز دو زبانه</a></li>
+          <li><a [routerLink]="['user-panel/job-search']">جستجوی فرصت‌های شغلی</a></li>
+          @if(isloggedIn){
+           <li>تست‌ ها</li>
+            <ul>
+              <li>
+                <a [routerLink]="['/test/MBTI']">MBTI تست</a>
+                <a [routerLink]="['/test/BigFive']">BigFive تست</a>
+                <a [routerLink]="['/test/EmotionalIntelligence']">هوش هیجانی تست</a>
+                <a [routerLink]="['/test/Holland']">Holland تست</a>
+                <a [routerLink]="['/test/DISC']">DISC تست</a>
+                <a [routerLink]="['/test/Cognitive']">Cognitive تست</a>
+                <a [routerLink]="['/test/SJT']">SJT تست</a>
+              </li>
+            </ul>
+          }@else{
+            <li><a [routerLink]="['/test']">تست‌ ها</a></li>
+           }
+          <li><a [routerLink]="['/faq']">سوالات متداول</a></li>
+          <li><a [routerLink]="['/courses']">دوره‌های آموزشی</a></li>
+          <li><a [routerLink]="['/company-list']">آشنایی با شرکت ها</a></li>
+          <li><a [routerLink]="['/job-market-data']">داده‌های بازار کار</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 2: کارفرمایان -->
+      <div class="footer-column">
+        <h3 class="footer-heading">کارفرمایان</h3>
+        <ul class="footer-links">
+          <li><a [routerLink]="['staff-panel/post-job']">ثبت آگهی جدید</a></li>
+          <li><a [routerLink]="['staff-panel/talent-search']">جستجوی بانک رزومه</a></li>
+          <li><a [routerLink]="['staff-panel/employer-reviews']">ارزیابی کارجویان</a></li>
+          <li><a [routerLink]="['staff-panel/resume-database']">پوشه رزومه‌ها</a></li>
+          <li><a [routerLink]="['staff-panel/pricing']">تعرفه‌ها</a></li>
+          <li><a [routerLink]="['staff-panel/employer-resources']">بخش کارفرمایان</a></li>
+          <li><a [routerLink]="['staff-panel/hr-solutions']">HR</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: درباره جاب ویژن -->
+      <div class="footer-column">
+        <h3 class="footer-heading">درباره کارجو</h3>
+        <ul class="footer-links">
+          <li><a [routerLink]="['/about']">درباره ما</a></li>
+          <li><a [routerLink]="['/faq']">سوالات متداول</a></li>
+          <li><a [routerLink]="['/contact']">تماس با ما</a></li>
+          <li><a [routerLink]="['/terms']">قوانین و مقررات</a></li>
+          <li><a [routerLink]="['/privacy']">حریم خصوصی</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Logo and Rating -->
+      <div class="footer-column footer-logo-column">
+        <div class="footer-logo">
+          <div class="logo-container">
+            <img src="/assets/images/enamad-logo.png" alt="eNAMAD.ir Logo" class="enamad-logo">
+            <div class="rating">
+              <span class="star filled"></span>
+              <span class="star filled"></span>
+              <span class="star filled"></span>
+              <span class="star filled"></span>
+              <span class="star filled"></span>
+            </div>
+            <p class="tagline">اعتماد به کسب و کار اینترنتی</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer bottom section -->
+    <div class="footer-bottom">
+      <div class="footer-info">
+        <p>کار جو بعنوان اولین ارائه دهنده بسته جامع خدمات کاریابی و استخدام، تجربه برگزاری موفق ادوار مختلف نمایشگاه‌های کار شریف و ایران را در کارنامه کاری خود دارد.</p>
+        <p>دارای مجوز رسمی کاریابی الکترونیکی از وزارت کار، تعاون و رفاه اجتماعی</p>
+      </div>
+
+      <!-- Social media links -->
+      <div class="social-links">
+        <a href="https://instagram.com/company" aria-label="Instagram">
+          <i class="social-icon instagram"></i>
+        </a>
+        <a href="https://linkedin.com/company/company" aria-label="LinkedIn">
+          <i class="social-icon linkedin"></i>
+        </a>
+        <a href="https://t.me/company" aria-label="Telegram">
+          <i class="social-icon telegram"></i>
+        </a>
+        <a href="https://twitter.com/company" aria-label="Twitter">
+          <i class="social-icon twitter"></i>
+        </a>
+      </div>
+
+      <!-- Company logo small -->
+      <div class="footer-logo-small">
+        <img src="/assets/images/logo.jpg" class=" rounded-2" alt="جستجوی کار">
+      </div>
+    </div>
+  </div>
+</footer>

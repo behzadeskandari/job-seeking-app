@@ -1,1 +1,92 @@
-<p>register works!</p>
+           <form
+              [formGroup]="registerForm"
+              (ngSubmit)="onRegister()"
+              class="auth-formRegister"
+              [dir]="translate.currentLang === 'fa' ? 'rtl' : 'ltr'"
+            >
+              <div class="form-fields">
+                <div class="name-fields">
+                  <app-form-field
+                    [ngClass]="{
+                      'invalid': registerForm.get('FirstName')?.invalid && registerForm.get('FirstName')?.touched,
+                      'valid': registerForm.get('FirstName')?.valid && registerForm.get('FirstName')?.touched
+                    }"
+                    [label]="'FIRSTNAME'"
+                    [controlName]="'FirstName'"
+                    [form]="registerForm"
+                    [errorMessage]="'FIRSTNAMEREQUIRED'"
+                    type="text"
+                    required="true"
+                    fill="outline"
+                  ></app-form-field>
+
+                  <app-form-field
+                    [ngClass]="{
+                      'invalid': registerForm.get('LastName')?.invalid && registerForm.get('LastName')?.touched,
+                      'valid': registerForm.get('LastName')?.valid && registerForm.get('LastName')?.touched
+                    }"
+                    [label]="'LASTNAME'"
+                    [controlName]="'LastName'"
+                    [form]="registerForm"
+                    [errorMessage]="'LASTNAMEREQUIRED'"
+                    type="text"
+                    required="true"
+                    fill="outline"
+                  ></app-form-field>
+                </div>
+
+                <app-form-field
+                  [ngClass]="{
+                    'invalid': registerForm.get('Email')?.invalid && registerForm.get('Email')?.touched,
+                    'valid': registerForm.get('Email')?.valid && registerForm.get('Email')?.touched
+                  }"
+                  [label]="'EMAIL'"
+                  [controlName]="'Email'"
+                  [form]="registerForm"
+                  [errorMessage]="'EMAILREQUIRED'"
+                  type="email"
+                  required="true"
+                  fill="outline"
+                ></app-form-field>
+
+                <app-form-field
+                  [ngClass]="{
+                    'invalid': registerForm.get('Password')?.invalid && registerForm.get('Password')?.touched,
+                    'valid': registerForm.get('Password')?.valid && registerForm.get('Password')?.touched
+                  }"
+                  [label]="'PASSWORD'"
+                  [controlName]="'Password'"
+                  [form]="registerForm"
+                  [errorMessage]="'PASSWORDREQUIRED'"
+                  type="password"
+                  required="true"
+                  fill="outline"
+                ></app-form-field>
+
+                <app-form-field
+                  [ngClass]="{
+                    'invalid': registerForm.get('ConfirmPassword')?.invalid && registerForm.get('ConfirmPassword')?.touched,
+                    'valid': registerForm.get('ConfirmPassword')?.valid && registerForm.get('ConfirmPassword')?.touched
+                  }"
+                  [label]="'CONFIRMPASSWORD'"
+                  [controlName]="'ConfirmPassword'"
+                  [form]="registerForm"
+                  [errorMessage]="'PASSWORDMISMATCH'"
+                  type="password"
+                  required="true"
+                  fill="outline"
+                ></app-form-field>
+              </div>
+
+              <div class="form-actions">
+                <button
+                  mat-raised-button
+                  color="primary"
+                  type="submit"
+                  [disabled]="registerForm.invalid"
+                  class="submit-button"
+                >
+                  {{'REGISTEREMPLOYER' | translate}}
+                </button>
+              </div>
+            </form>

@@ -1,0 +1,115 @@
+.user-menu-container {
+    display: flex;
+    align-items: center;
+
+  }
+
+  .profile-button {
+    display: flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-top: 12px;
+    .mat-icon {
+      margin-right: 8px;
+
+      [dir="rtl"] & {
+        margin-right: 0;
+        margin-left: 8px;
+      }
+    }
+
+    .username-text {
+      font-size: 14px;
+      font-weight: 500;
+    }
+  }
+
+  .notification-button {
+    margin-left: 8px;
+    margin-top: 1px;
+    [dir="rtl"] & {
+      margin-left: 0;
+      margin-right: 8px;
+    }
+  }
+
+  ::ng-deep .profile-menu {
+    min-width: 240px;
+    max-width: 280px;
+
+    .mat-menu-content {
+      padding: 0;
+    }
+  }
+
+  .menu-header {
+    padding: 16px;
+    background-color: #f5f5f5;
+
+    .user-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .user-status {
+      display: flex;
+      align-items: center;
+      margin-top: 4px;
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #4caf50;
+        margin-right: 6px;
+
+        [dir="rtl"] & {
+          margin-right: 0;
+          margin-left: 6px;
+        }
+      }
+
+      .status-text {
+        font-size: 12px;
+        color: rgba(0, 0, 0, 0.6);
+      }
+    }
+  }
+
+  .mat-divider {
+    margin: 0;
+  }
+
+  .mat-menu-item {
+    .mat-icon {
+      margin-right: 12px;
+      color: rgba(0, 0, 0, 0.6);
+
+      [dir="rtl"] & {
+        margin-right: 0;
+        margin-left: 12px;
+      }
+    }
+  }
+
+  .logout-item {
+    .mat-icon {
+      color: #f44336;
+    }
+  }
+
+
+  @media (max-width: 768px) {
+    .profile-button {
+      margin-top: 30px;
+    }
+    .user-menu-container{
+      padding-bottom: 21px;
+      padding-right: 7px;
+    }
+     .notification-button {
+      margin-top: 19px;
+    }
+  }

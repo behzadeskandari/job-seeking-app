@@ -1,0 +1,104 @@
+    <div class="search-filters-container">
+        <mat-card  class="search-filters SearchBoxBorderRef" #SearchBoxBorderRef>
+          <mat-card-content class="custom-search-filer-card">
+            <div class="justify-content-center" style="width: 100%;">
+
+            <form [formGroup]="searchForm" (ngSubmit)="onSubmit()">
+                <div class="col-md-12 large-screen">
+                  <!-- <app-select-form-field
+
+                  [form]="searchForm"
+                  controlName="jobCategory"
+                  label="JOB_GROUP"
+                  [options]="jobCategoryOptions"
+                  [required]="true"
+                  [ngStyleSelect]="{'width': '100%'}"
+                  [ngClass]="{'custom-mat-selectjobCategory w-30': true}"
+                  [class]="'behzadCustomSelect'"
+                  errorMessageKey="Please_select_a_job_category"
+                  errorMessage="Please_select_a_job_category"
+                  [ngStyle]="{'paddingRight': '3px','width': '50%'}"
+                  [ngClassSelect]="{'w-100': true ,}"
+                  ></app-select-form-field> -->
+                  <app-select-form-field
+                    [form]="searchForm"
+                    controlName="jobCategory"
+                    label="JOB_GROUP"
+                    [options]="jobCategoryOptions"
+                    [required]="true"
+                    [ngStyleSelect]="{'width': '100%'}"
+                    [ngClass]="{'custom-mat-select w-30': true}"
+                    [class]="'behzadCustomSelect'"
+                    [ngStyle]="{'paddingRight': '3px','width': '50%'}"
+                    [ngClassSelect]="{'w-100': true}"
+                    errorMessage="Please_select_a_job_category"
+                    errorMessageKey="Please_select_a_job_category"
+                  ></app-select-form-field>
+<!-- 'width': '24%' -->
+
+                  <!-- //{{'Please_select_a_job_category' | translate}} -->
+                <app-select-form-field
+                  [form]="searchForm"
+                  controlName="technicalOptions"
+                  label="Seniority_Level"
+
+                  class="custom-mat-select"
+                  [options]="technicalOptions"
+                  [required]="true"
+                  [ngStyleSelect]="{'width': '100%'}"
+                  [ngClass]="{'custom-mat-select w-30': true}"
+                  [class]="'behzadCustomSelect'"
+                  [ngStyle]="{'paddingRight': '3px','width': '50%'}"
+                  [ngClassSelect]="{'w-100': true}"
+                  errorMessageKey="Please_Select_A_Seniority_Level"
+                  errorMessage="Please_Select_A_Seniority_Level"
+
+                ></app-select-form-field>
+
+                <app-select-form-field *ngIf="this.cityOptionsFiltered.length > 0"
+                  [form]="searchForm"
+                  controlName="city"
+                  label="City"
+                  class="custom-mat-select"
+                  [options]="cityOptionsFiltered"
+                  [required]="true"
+                  [ngStyleSelect]="{'width': '100%'}"
+                  [ngClass]="{'custom-mat-select w-30': true}"
+                  [class]="'behzadCustomSelect'"
+                  [ngStyle]="{'paddingRight': '3px','width': '50%'}"
+                  [ngClassSelect]="{'w-100': true}"
+                  errorMessage="Please_Select_A_City"
+                ></app-select-form-field>
+
+
+                <app-select-form-field
+                  [form]="searchForm"
+                  controlName="province"
+                  label="Province"
+                  [options]="provinceOptions"
+                  [required]="true"
+                  [ngStyleSelect]="{'width': '100%'}"
+                  [ngClass]="{'custom-mat-select w-30': true}"
+                  [class]="'behzadCustomSelect'"
+                  [ngStyle]="{'paddingRight': '3px','width': '50%'}"
+                  [ngClassSelect]="{'w-100': true}"
+                  errorMessage="Please_Select_A_Province"
+                  (selectionChange)="handleProvinceChange($event)"
+                ></app-select-form-field>
+
+                </div>
+                <div class="text-center d-block w-100">
+                  <button class="padd-btn w-25 JbS_btn"
+                   mat-raised-button color="primary"
+                   type="submit">
+                   <span class="search-icon" *ngIf="translate.currentLang == 'en'"></span>
+                   {{ 'ADDSEARCH' | translate}}
+                   <mat-icon>search</mat-icon>
+                    <span class="search-icon" *ngIf="translate.currentLang == 'fa'"></span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </mat-card-content>
+        </mat-card>
+        </div>

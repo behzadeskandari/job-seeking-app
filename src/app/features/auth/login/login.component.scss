@@ -1,0 +1,24 @@
+ .auth-formLogin{
+   margin: 0 auto;
+    display: flex;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding-bottom: 10px;
+ }
+
+ .form-fields{
+    display: flex;
+    flex-flow: column;
+    padding-top: 19px;
+
+ }
+
+.form-actions{
+  display: flex;
+
+}
+.form-actions{
+  gap: 10px;
+}

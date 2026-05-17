@@ -1,28 +1,54 @@
-<p>login works!</p>
-<div class="min-h-screen flex items-center justify-center bg-gray-50">
-  <mat-card class="w-full max-w-md">
-    <mat-card-header>
-      <mat-card-title>Login to JobFinder</mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-      <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
-        <mat-form-field appearance="outline" class="w-full">
-          <mat-label>Username / Email</mat-label>
-          <input matInput formControlName="userName" required>
-        </mat-form-field>
 
-        <mat-form-field appearance="outline" class="w-full">
-          <mat-label>Password</mat-label>
-          <input matInput type="password" formControlName="password" required>
-        </mat-form-field>
+       <form
+              [formGroup]="loginForm"
+              (ngSubmit)="onLogin()"
+              class="auth-formLogin"
+              [dir]="translate.currentLang === 'fa' ? 'rtl' : 'ltr'"
+            >
+              <div class="form-fields">
+                <app-form-field
+                  [ngClass]="{
+                    'invalid': loginForm.get('UserName')?.invalid && loginForm.get('UserName')?.touched,
+                    'valid': loginForm.get('UserName')?.valid && loginForm.get('UserName')?.touched
+                  }"
+                  [ngStyleFormField]="{'background-color':'#f9fafb'}"
+                  [ngStyleLabel]="{'color':'grey'}"
+                  [ngStyleInput]="{'color':'black', 'background-color':'white','border':'1px solid #ccc'}"
+                  [label]="'USERNAME'"
+                  [controlName]="'UserName'"
+                  [form]="loginForm"
+                  [errorMessage]="'USERNAMEREQUIRED'"
+                  type="text"
+                  required="true"
+                  fill="outline"
+                ></app-form-field>
 
-        <button mat-raised-button color="primary" type="submit" [disabled]="loginForm.invalid" class="w-full">
-          Login
-        </button>
-      </form>
-    </mat-card-content>
-    <mat-card-actions>
-      <a routerLink="/auth/register">Don't have an account? Register</a>
-    </mat-card-actions>
-  </mat-card>
-</div>
+                <app-form-field
+                  [ngClass]="{
+                    'invalid': loginForm.get('Password')?.invalid && loginForm.get('Password')?.touched,
+                    'valid': loginForm.get('Password')?.valid && loginForm.get('Password')?.touched
+                  }"
+                  [label]="'PASSWORD'"
+                  [controlName]="'Password'"
+                  [form]="loginForm"
+                  [errorMessage]="'PASSWORDREQUIRED'"
+                  type="password"
+                  required="true"
+                  fill="outline"
+                ></app-form-field>
+              </div>
+
+              <div class="form-actions">
+                <button
+                  mat-raised-button
+                  color="primary"
+                  type="submit"
+                  [disabled]="loginForm.invalid"
+                  class="submit-button"
+                >
+                  {{'LOGINEMPLOYER' | translate}}
+                </button>
+                  <div id="google-btn"></div>
+
+              </div>
+            </form>

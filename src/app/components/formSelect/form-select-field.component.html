@@ -1,0 +1,31 @@
+<mat-form-field dir="rtl"
+  appearance="outline"
+  [formGroup]="form"
+  [ngClass]="ngClass"
+  [ngStyle]="ngStyleSelect"
+  [class]="NGFormField"
+  #formdir
+  >
+    <mat-label>{{ label | translate }}</mat-label>
+    <mat-select dir="rtl"
+      [ngStyle]="ngStyleSelect"
+      [class]="klass"
+      [ngClass]="ngClassSelect"
+      [formControlName]="controlName"
+      [required]="required"
+      (selectionChange)="onSelectionChange($event)"
+    >
+      <mat-option (onSelectionChange)="onSelectionChangeLabel(option)" dir="rtl" *ngFor="let option of options" [value]="option.value">
+        {{option.label | translate }}
+      </mat-option>
+    </mat-select>
+    <mat-error *ngIf="form.get(controlName)?.invalid && form.get(controlName)?.touched">
+      {{ errorMessage | translate }}
+    </mat-error>
+    <button mat-icon-button
+    *ngIf="form.get(controlName)?.value"
+     (click)="removeSelection()"
+     class="btn_custom">
+      <mat-icon>clear</mat-icon>
+    </button>
+  </mat-form-field>

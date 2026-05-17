@@ -1,0 +1,71 @@
+<div class="user-menu-container">
+  <button mat-button [matMenuTriggerFor]="profileMenu" class="profile-button">
+    <ng-container *ngIf="token; else noToken">
+      <img [src]="token.picture" alt="User Picture" width="40" height="40" class="rounded mx-2"/>
+      <span class="username-text">{{ token.email }}</span>
+    </ng-container>
+    <ng-template #noToken>
+      <mat-icon>person</mat-icon>
+      <span class="username-text">{{ userName }}</span>
+    </ng-template>
+  </button>
+  <button mat-icon-button class="notification-stl"
+  [matBadge]="notificationCount"
+   matBadgeColor="warn" class="notification-button">
+    <mat-icon>notifications</mat-icon>
+  </button>
+  </div>
+
+  <mat-menu #profileMenu="matMenu" class="profile-menu" xPosition="before">
+    <div class="menu-header">
+      <h3 class="user-name"  *ngIf="token">{{  token.email }}</h3>
+      <div class="user-status">
+        <span class="status-dot"></span>
+        <span class="status-text">{{ 'ACTIVE_JOB_SEEKER' | translate }}</span>
+      </div>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <button mat-menu-item (click)="navigateTo('/profile')">
+      <mat-icon>account_circle</mat-icon>
+      <span>{{ 'MY_PROFILE' | translate }}</span>
+    </button>
+
+    <button mat-menu-item (click)="navigateTo('/applications')">
+      <mat-icon>work</mat-icon>
+      <span>{{ 'MY_APPLICATIONS' | translate }}</span>
+    </button>
+
+    <button mat-menu-item (click)="navigateTo('/saved-jobs')">
+      <mat-icon>bookmark</mat-icon>
+      <span>{{ 'SAVED_JOBS' | translate }}</span>
+    </button>
+
+    <button mat-menu-item (click)="navigateTo('/resume')">
+      <mat-icon>description</mat-icon>
+      <span>{{ 'MY_RESUME' | translate }}</span>
+    </button>
+
+    <button mat-menu-item (click)="navigateTo('/messages')">
+      <mat-icon>message</mat-icon>
+      <span>{{ 'MESSAGES' | translate }}</span>
+    </button>
+
+    <button mat-menu-item (click)="navigateTo('/interviews')">
+      <mat-icon>event</mat-icon>
+      <span>{{ 'INTERVIEWS' | translate }}</span>
+    </button>
+
+    <mat-divider></mat-divider>
+
+    <button mat-menu-item (click)="navigateTo('/settings')">
+      <mat-icon>settings</mat-icon>
+      <span>{{ 'SETTINGS' | translate }}</span>
+    </button>
+
+    <button mat-menu-item (click)="logout()" class="logout-item">
+      <mat-icon>exit_to_app</mat-icon>
+      <span>{{ 'LOGOUT' | translate }}</span>
+    </button>
+  </mat-menu>

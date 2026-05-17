@@ -1,0 +1,23 @@
+@media (min-width: 450px) and (max-width: 662px) {
+  .NGFormField{
+    width: 100% !important;
+  }
+}
+
+@media (min-width: 662px) and (max-width: 958px) {
+    .NGFormField{
+        width: 49% !important;
+    }
+  }
+  
+.btn_custom{
+  position: absolute;
+  left: 23px;
+  top: 5px;
+}
+
+mat-form-field{
+  
+        text-align: right !important;
+     
+}

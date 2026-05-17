@@ -1,0 +1,178 @@
+<div class="job-container">
+  <h2 class="job-title">تازه‌ترین آگهی‌های شغلی برای شما</h2>
+  <mat-tab-group [selectedIndex]="activeTabIndex" (selectedIndexChange)="setActiveTab($event)" mat-align-tabs="start"
+    class="custom-tab-group">
+    <mat-tab label="">
+      <ng-template mat-tab-label>
+        <mat-icon>recommended</mat-icon>
+        <strong>مشاغل پیشنهادی</strong>
+      </ng-template>
+      <div class="tab-content">
+        <p class="description">پیشنهاد هوش مصنوعی کارجو براساس رفتار و عملکرد شما</p>
+        <ng-container *ngIf="isLoading; else content">
+          <div class="skeleton-grid">
+            <app-skeletonLoader></app-skeletonLoader>
+            <app-skeletonLoader></app-skeletonLoader>
+            <app-skeletonLoader></app-skeletonLoader>
+
+          </div>
+        </ng-container>
+        <ng-template #content>
+          <div class="job-grid">
+            <div *ngFor="let job of jobs" class="job-card">
+              <div class="job-card-content"
+                [style.border-right]="job.isProirity ? '3px solid var(--primary-color)' : 'none'">
+                <div class="job-tags">
+                  <span class="match-tag">
+                    <img src="assets/images/security-icon.svg" alt="Match" class="match-icon" />
+                    {{ job.status }}%
+                  </span>
+                  <span *ngIf="job.isProirity" class="urgent-tag">فوری</span>
+                </div>
+                <div class="bookmark-container">
+                  <button class="bookmark-btn">
+                    <svg width="20" height="20">
+                      <use xlink:href="/assets/images/icons.svg#bookmark-black-outline"></use>
+                    </svg>
+                  </button>
+                </div>
+                <div class="job-details">
+                  <img [src]="job.company.logoUrl" alt="{{ job.company.name }}" class="company-logo" />
+                  <div class="job-info">
+                    <a [href]="'/jobs/' + job.id" class="job-title-link">{{ job.title }}</a>
+                    <div class="company-name">{{ job.company.name }}</div>
+                    <div class="job-meta">
+                      <span>{{ job.cities?.value }}</span>
+                      <span *ngIf="job.jobPosts[0]?.salary" class="salary"> | {{ job.jobPosts[0].salary }} تومان</span>
+                      <span *ngIf="job.jobTypeLocation === 1" class="remote">امکان دورکاری</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="job-footer">
+                  <span class="posted-date">{{ job.dateCreated | date:'yMMMMd' }}</span>
+                  <button class="apply-btn">ارسال رزومه</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+      </div>
+    </mat-tab>
+    <mat-tab label="">
+      <ng-template mat-tab-label>
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="16" viewBox="0 0 12 16" fill="none" class="tab-icon">
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M12 6.65C12 2.915 9.15 0.5 6 0.5C2.85 0.5 0 2.915 0 6.65C0 9.14 2.0025 12.0875 6 15.5C9.9975 12.0875 12 9.14 12 6.65ZM6 8C5.175 8 4.5 7.325 4.5 6.5C4.5 5.675 5.175 5 6 5C6.825 5 7.5 5.675 7.5 6.5C7.5 7.325 6.825 8 6 8Z"
+            fill="#4D5358" />
+        </svg>
+        <strong>نزدیک شما</strong>
+      </ng-template>
+      <div class="tab-content">
+        <ng-container *ngIf="isLoading; else content">
+          <div class="skeleton-grid">
+               <app-skeletonLoader></app-skeletonLoader>
+            <app-skeletonLoader></app-skeletonLoader>
+            <app-skeletonLoader></app-skeletonLoader>
+          </div>
+        </ng-container>
+        <ng-template #content>
+          <div class="job-grid">
+            <div *ngFor="let job of jobs" class="job-card">
+              <div class="job-card-content"
+                [style.border-right]="job.isProirity ? '3px solid var(--primary-color)' : 'none'">
+                <div class="job-tags">
+                  <span class="match-tag">
+                    <img src="assets/images/security-icon.svg" alt="Match" class="match-icon" />
+                    <!-- {{ job.matchPercentage || 0 }}% -->
+                  </span>
+                  <span *ngIf="job.isProirity" class="urgent-tag">فوری</span>
+                </div>
+                <div class="bookmark-container">
+                  <button class="bookmark-btn">
+                    <svg width="20" height="20">
+                      <use xlink:href="/assets/images/icons.svg#bookmark-black-outline"></use>
+                    </svg>
+                  </button>
+                </div>
+                <div class="job-details">
+                  <img [src]="job.company.logoUrl" alt="{{ job.company.name }}" class="company-logo" />
+                  <div class="job-info">
+                    <a [href]="'/jobs/' + job.id" class="job-title-link">{{ job.title }}</a>
+                    <div class="company-name">{{ job.company.name }}</div>
+                    <div class="job-meta">
+                      <span>{{ job.cities?.value || 'نامشخص' }}</span>
+                      <span *ngIf="job.jobPosts[0]?.salary" class="salary"> | {{ job.jobPosts[0].salary }} تومان</span>
+                      <span *ngIf="job.jobTypeLocation === 1" class="remote">امکان دورکاری</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="job-footer">
+                  <span class="posted-date">{{ job.dateCreated | date:'yMMMMd' }}</span>
+                  <button class="apply-btn">ارسال رزومه</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+      </div>
+    </mat-tab>
+    <mat-tab label="">
+      <ng-template mat-tab-label>
+        <mat-icon class="tab-icon">schedule</mat-icon>
+        <strong>جستجوی اخیر</strong>
+      </ng-template>
+      <div class="tab-content">
+        <ng-container *ngIf="isLoading; else content">
+          <div class="skeleton-grid">
+               <app-skeletonLoader></app-skeletonLoader>
+               <app-skeletonLoader></app-skeletonLoader>
+               <app-skeletonLoader></app-skeletonLoader>
+          </div>
+        </ng-container>
+        <ng-template #content>
+          <div class="job-grid">
+            <div *ngFor="let job of jobs" class="job-card">
+              <div class="job-card-content"
+                [style.border-right]="job.isProirity ? '3px solid var(--primary-color)' : 'none'">
+                <div class="job-tags">
+                  <span class="match-tag">
+                    <img src="assets/images/security-icon.svg" alt="Match" class="match-icon" />
+                    <!-- {{ job.matchPercentage || 0 }}% -->
+                  </span>
+                  <span *ngIf="job.isProirity" class="urgent-tag">فوری</span>
+                </div>
+                <div class="bookmark-container">
+                  <button class="bookmark-btn">
+                    <svg width="20" height="20">
+                      <use xlink:href="/assets/images/icons.svg#bookmark-black-outline"></use>
+                    </svg>
+                  </button>
+                </div>
+                <div class="job-details">
+                  <img [src]="job.company.logoUrl" alt="{{ job.company.name }}" class="company-logo" />
+                  <div class="job-info">
+                    <a [href]="'/jobs/' + job.id" class="job-title-link">{{ job.title }}</a>
+                    <div class="company-name">{{ job.company.name }}</div>
+                    <div class="job-meta">
+                      <span>{{ job.cities?.value || 'نامشخص' }}</span>
+                      <span *ngIf="job.jobPosts[0]?.salary" class="salary"> | {{ job.jobPosts[0].salary }} تومان</span>
+                      <span *ngIf="job.jobTypeLocation === 1" class="remote">امکان دورکاری</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="job-footer">
+                  <span class="posted-date">{{ job.dateCreated | date:'yMMMMd' }}</span>
+                  <button class="apply-btn">ارسال رزومه</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+  <a href="/jobs" class="see-all-link">
+    <span style="color:blueviolet">مشاهده همه</span>
+    <mat-icon style="color:blueviolet">arrow_left</mat-icon>
+  </a>
+</div>

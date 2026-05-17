@@ -6,9 +6,10 @@ import { MatButton } from "@angular/material/button";
 import { MatGridList } from "@angular/material/grid-list";
 import { TranslateModule } from "@ngx-translate/core";
 import { HttpClientModule } from "@angular/common/http";
-import { LoginComponent } from "./login/login.component";
-import { RegisterComponent } from "./register/register.component";
-import { TermSectionComponent } from './../term-section/term-section.component';
+import { LoginComponent } from "./auth/login/login.component";
+import { RegisterComponent } from "./auth/register/register.component";
+import { TermSectionComponent } from './term-section/term-section.component';
+import { ComponentsModules } from "@app/components/component.module";
 
 
 const pageComponents = [
@@ -28,6 +29,7 @@ const pageComponents = [
     HttpClientModule,
     FormsModule,
     TranslateModule,
+    ComponentsModules
 ],
 providers:[
 

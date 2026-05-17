@@ -1,0 +1,125 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #sidenav mode="over" position="end" class="mobile-sidenav" [fixedInViewport]="true" fixedTopGap="64">
+    <mat-nav-list>
+          <!-- Phone Navigation -->
+          <a mat-list-item href='/home' class="nav-link" (click)="closeSidenav()">{{ 'HOME' | translate }}</a>
+          <!-- Tests Dropdown in Mobile Menu -->
+         <div *ngIf="isUser && logIn">
+          <button mat-list-item [matMenuTriggerFor]="mobileTestsMenu" (click)="$event.stopPropagation()">
+            {{ 'TESTS' | translate }}
+          </button>
+          <mat-menu #mobileTestsMenu="matMenu" class="mobile-tests-menu">
+            <button mat-menu-item
+                    *ngFor="let test of tests"
+                    [routerLink]="['/test', test.id]"
+                    (click)="closeSidenav()">
+              {{ test.name }}
+            </button>
+          </mat-menu>
+          <a mat-button href='/home' class="nav-link" matTooltip="{{ 'HOME' | translate }}" matTooltipPosition="above">{{ 'HOME' | translate }}</a>
+          <a mat-button href="/jobs" class="nav-link" matTooltip="{{ 'JOBS' | translate }}" matTooltipPosition="above">{{ 'JOBS' | translate }}</a>
+          <a mat-button href="/resumeMaker" class="nav-link" matTooltip="{{ 'RESUMEMAKER' | translate }}" matTooltipPosition="above">{{ 'RESUMEMAKER' | translate }}</a>
+          <a mat-button href="/user-panel" class="nav-link" matTooltip="{{ 'User' | translate }}" matTooltipPosition="above">{{ 'User' | translate }}</a>
+        </div>
+        <div *ngIf="isStaff && logIn">
+          <a mat-button href="/jobs" class="nav-link" matTooltip="{{ 'JOBS' | translate }}" matTooltipPosition="above">{{ 'JOBS' | translate }}</a>
+          <a mat-button href="/staff-panel" class="nav-link" matTooltip="{{ 'EMPLOYER' | translate }}" matTooltipPosition="above">{{ 'EMPLOYER' | translate }}</a>
+          <li  *ngIf="showCreateCompany"><a  mat-button [routerLink]="['/staff-panel/create-company']">ثبت شرکت</a></li>
+          <a mat-button [routerLink]="['/staff-panel/create-job']">ایجاد اگهی</a>
+          <a mat-button [routerLink]="['/staff-panel/job-post-list']">لیست اگهی های ایجاد شده</a>
+          <li><a [routerLink]="['staff-panel/pricing']" matTooltip="{{ 'buySubscription' | translate }}" matTooltipPosition="above">{{ 'buySubscription' | translate }}</a></li>
+        </div>
+        <!-- IF Your Not LoggedIn -->
+        <div *ngIf="!logIn && !isUser && !isStaff">
+
+           <a mat-button href='/home' class="nav-link" matTooltip="{{ 'HOME' | translate }}" matTooltipPosition="above">{{ 'HOME' | translate }}</a>
+        <!-- Tests Dropdown -->
+            <a mat-button href="/register" class="nav-link" matTooltip="{{ 'REGISTERLOGIN' | translate }}" matTooltipPosition="above">{{ 'REGISTERLOGIN' | translate }}</a>
+            <a mat-button href="/jobs" class="nav-link" matTooltip="{{ 'JOBS' | translate }}" matTooltipPosition="above">{{ 'JOBS' | translate }}</a>
+            <a mat-button href="/resumeMaker" class="nav-link" matTooltip="{{ 'RESUMEMAKER' | translate }}" matTooltipPosition="above">{{ 'RESUMEMAKER' | translate }}</a>
+            <a mat-button href="/staff-panel" class="nav-link" matTooltip="{{ 'EMPLOYER' | translate }}" matTooltipPosition="above">{{ 'EMPLOYER' | translate }}</a>
+        </div>
+      <!-- <a mat-list-item [routerLink]="['/register']" class="nav-link" (click)="closeSidenav()">{{ 'REGISTERLOGIN' | translate }}</a>
+      <a mat-list-item href="/jobs" class="nav-link" (click)="closeSidenav()">{{ 'JOBS' | translate }}</a>
+      <a mat-list-item href="/resumeMaker" class="nav-link" (click)="closeSidenav()">{{ 'RESUMEMAKER' | translate }}</a>
+      <a mat-list-item [routerLink]="['/staff-panel']"class="nav-link" (click)="closeSidenav()">{{ 'EMPLOYER' | translate }}</a> -->
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary" [dir]="translate.currentLang === 'fa' ? 'rtl' : 'ltr'" class="reverse-row pad-0">
+      <button class="menu-button" mat-icon-button (click)="toggleTheSidenav()" aria-label="Toggle menu">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <div class="logo">
+        <span>{{ 'JOBSEEKER' | translate }}</span>
+        <span class="spacer"></span>
+      </div>
+      <!-- IF Your LoggedIn Shows the Profile DropDown  -->
+      <div class="header-actions" *ngIf="isUser && logIn">
+        <app-user-profile-menu></app-user-profile-menu>
+      </div>
+
+      <div class="desktop-menu">
+        <!-- IF Your  LoggedIn And The User is RoleUser -->
+        <div *ngIf="isUser && logIn">
+          <a mat-button href='/home' class="nav-link" matTooltip="{{ 'HOME' | translate }}" matTooltipPosition="above">{{ 'HOME' | translate }}</a>
+          <a mat-button href="/jobs" class="nav-link" matTooltip="{{ 'JOBS' | translate }}" matTooltipPosition="above">{{ 'JOBS' | translate }}</a>
+          <a mat-button href="/resumeMaker" class="nav-link" matTooltip="{{ 'RESUMEMAKER' | translate }}" matTooltipPosition="above">{{ 'RESUMEMAKER' | translate }}</a>
+          <a mat-button href="/user-panel" class="nav-link" matTooltip="{{ 'UserPanel' | translate }}" matTooltipPosition="above">{{ 'UserPanel' | translate }}</a>
+          <a mat-button href="/company-list" class="nav-link" matTooltip="{{ 'companylist' | translate }}" matTooltipPosition="above">{{ 'companylist' | translate }}</a>
+        <!-- Tests Dropdown -->
+        <div class="tests-dropdown">
+          <button mat-button class="nav-link" [matMenuTriggerFor]="testsMenu" matTooltip="{{ 'TESTS' | translate }}" matTooltipPosition="above">
+            {{ 'TESTS' | translate }}
+            <mat-icon>arrow_drop_down</mat-icon>
+          </button>
+          <mat-menu #testsMenu="matMenu" class="tests-dropdown-content">
+            <a mat-menu-item
+                    *ngFor="let test of tests"
+                    [routerLink]="['/test', test.id]"
+                    (click)="closeSidenav()">
+              {{ test.name }}
+            </a>
+          </mat-menu>
+        </div>
+        </div>
+        <div *ngIf="isStaff && logIn">
+          <a mat-button href="/jobs" class="nav-link" matTooltip="{{ 'JOBS' | translate }}" matTooltipPosition="above">{{ 'JOBS' | translate }}</a>
+          <a mat-button href="/staff-panel" class="nav-link" matTooltip="{{ 'EMPLOYER' | translate }}" matTooltipPosition="above">{{ 'EMPLOYER' | translate }}</a>
+          <span *ngIf="showCreateCompany"><a  mat-button [routerLink]="['/staff-panel/create-company']" matTooltip="{{ 'Create_Company' | translate }}">{{'Create_Company' | translate}}</a></span>
+          <a mat-button [routerLink]="['/staff-panel/create-job']" matTooltip="{{'createjob' | translate}}" matTooltipPosition="above">{{'createjob' | translate }}</a>
+          <a  mat-button [routerLink]="['/staff-panel/job-post-list']" matTooltip="{{'jobpostlist' | translate}}" matTooltipPosition="above">{{'jobpostlist' | translate}}</a>
+          <a  mat-button  [routerLink]="['staff-panel/pricing']" matTooltip="{{ 'buySubscription' | translate }}" matTooltipPosition="above">{{ 'buySubscription' | translate }}</a>
+        </div>
+        <!-- IF Your Not LoggedIn -->
+        <div *ngIf="!logIn">
+           <a mat-button href='/home' class="nav-link" matTooltip="{{ 'HOME' | translate }}" matTooltipPosition="above">{{ 'HOME' | translate }}</a>
+        <!-- Tests Dropdown -->
+          <div class="tests-dropdown">
+              <button mat-button class="nav-link" [matMenuTriggerFor]="testsMenu" matTooltip="{{ 'TESTS' | translate }}" matTooltipPosition="above">
+                {{ 'TESTS' | translate }}
+                <mat-icon>arrow_drop_down</mat-icon>
+              </button>
+              <mat-menu #testsMenu="matMenu" class="tests-dropdown-content">
+                <a mat-menu-item
+                        *ngFor="let test of tests"
+                        [routerLink]="['/test', test.id]"
+                        (click)="closeSidenav()">
+                  {{ test.name }}
+                </a>
+              </mat-menu>
+            </div>
+            <a mat-button href="/register" class="nav-link" matTooltip="{{ 'REGISTERLOGIN' | translate }}" matTooltipPosition="above">{{ 'REGISTERLOGIN' | translate }}</a>
+            <a mat-button href="/jobs" class="nav-link" matTooltip="{{ 'JOBS' | translate }}" matTooltipPosition="above">{{ 'JOBS' | translate }}</a>
+            <a mat-button href="/resumeMaker" class="nav-link" matTooltip="{{ 'RESUMEMAKER' | translate }}" matTooltipPosition="above">{{ 'RESUMEMAKER' | translate }}</a>
+            <a mat-button href="/staff-panel" class="nav-link" matTooltip="{{ 'EMPLOYER' | translate }}" matTooltipPosition="above">{{ 'EMPLOYER' | translate }}</a>
+            <a mat-button href="/company-list" class="nav-link" matTooltip="{{ 'companylist' | translate }}" matTooltipPosition="above">{{ 'companylist' | translate }}</a>
+          </div>
+      </div>
+    </mat-toolbar>
+    <!-- Main content will be projected here -->
+    <ng-content></ng-content>
+  </mat-sidenav-content>
+</mat-sidenav-container>

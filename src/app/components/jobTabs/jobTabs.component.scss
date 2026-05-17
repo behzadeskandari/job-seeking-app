@@ -1,0 +1,634 @@
+// // Define primary color variable (default to the original color from HTML)
+// $primary-color: #ba324f; // Can be changed by updating this variable or via CSS custom property
+// :root {
+//   --primary-color: #{$primary-color};
+// }
+
+// // Override Angular Material theme to use custom styles
+// .custom-tab-group {
+//   .mat-tab-label {
+//     height: auto !important;
+//     min-width: 0 !important;
+//     padding: 0 16px !important;
+//     opacity: 1 !important;
+//     color: #000 !important;
+//     font-weight: bold !important;
+//     display: flex !important;
+//     align-items: center !important;
+//     gap: 8px !important;
+
+//     &.mat-tab-label-active {
+//       background-color: #f5f5f5 !important;
+//       border-radius: 4px !important;
+//     }
+
+//     .tab-icon {
+//       width: 24px;
+//       height: 24px;
+//     }
+//   }
+
+//   .mat-tab-body-content {
+//     padding: 16px 0 !important;
+//   }
+// }
+
+// .job-container {
+//   max-width: 1200px;
+//   margin: 0 auto;
+//   padding: 20px;
+
+//   .job-title {
+//     font-size: 24px;
+//     font-weight: bold;
+//     color: #000;
+//     margin-bottom: 16px;
+//   }
+
+//   .description {
+//     color: #666;
+//     margin-bottom: 16px;
+//   }
+
+//   .tab-content {
+//     .skeleton-grid {
+//       display: grid;
+//       grid-template-columns: 1fr;
+//       gap: 16px;
+
+//       @media (min-width: 768px) {
+//         grid-template-columns: repeat(2, 1fr);
+//       }
+
+//       @media (min-width: 1024px) {
+//         grid-template-columns: repeat(3, 1fr);
+//       }
+//     }
+
+//     .job-grid {
+//       display: grid;
+//       grid-template-columns: 1fr;
+//       gap: 16px;
+
+//       @media (min-width: 768px) {
+//         grid-template-columns: repeat(2, 1fr);
+//       }
+
+//       @media (min-width: 1024px) {
+//         grid-template-columns: repeat(3, 1fr);
+//       }
+
+//       .job-card {
+//         background-color: #fff;
+//         border-radius: 8px;
+//         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+//         overflow: hidden;
+//         cursor: pointer;
+
+//         .job-card-content {
+//           padding: 16px;
+//           position: relative;
+
+//           .job-tags {
+//             display: flex;
+//             align-items: center;
+//             margin-bottom: 8px;
+
+//             .match-tag {
+//               background-color: #1976d2;
+//               color: #fff;
+//               padding: 4px 8px;
+//               border-radius: 4px;
+//               display: flex;
+//               align-items: center;
+//               gap: 4px;
+
+//               .match-icon {
+//                 width: 12px;
+//                 height: 14px;
+//               }
+
+//               .skeleton-line {
+//                 background-color: #e0e0e0;
+//                 border-radius: 4px;
+//               }
+//             }
+
+//             .urgent-tag {
+//               background-color: #d32f2f;
+//               color: #fff;
+//               padding: 4px 8px;
+//               border-radius: 4px;
+//               margin-left: 8px;
+
+//               &.skeleton-line {
+//                 background-color: #e0e0e0;
+//                 border-radius: 4px;
+//               }
+//             }
+//           }
+
+//           .bookmark-container {
+//             position: absolute;
+//             top: 14px;
+//             left: 14px;
+//             z-index: 1;
+
+//             .bookmark-btn {
+//               background: none;
+//               border: none;
+//               cursor: pointer;
+//               padding: 0;
+
+//               svg {
+//                 fill: #000;
+//               }
+//             }
+//           }
+
+//           .job-details {
+//             display: flex;
+//             gap: 16px;
+//             margin-bottom: 16px;
+
+//             .company-logo {
+//               width: 48px;
+//               height: 48px;
+//               border: 1px solid #e0e0e0;
+//               border-radius: 4px;
+//             }
+
+//             .skeleton-block {
+//               width: 48px;
+//               height: 48px;
+//               background-color: #e0e0e0;
+//               border-radius: 4px;
+//             }
+
+//             .job-info {
+//               .job-title-link {
+//                 font-size: 18px;
+//                 font-weight: bold;
+//                 color: #000;
+//                 text-decoration: none;
+//                 margin-bottom: 4px;
+//                 display: block;
+
+//                 &:hover {
+//                   text-decoration: underline;
+//                 }
+
+//                 .skeleton-line {
+//                   background-color: #e0e0e0;
+//                   border-radius: 4px;
+//                 }
+//               }
+
+//               .company-name {
+//                 color: #000;
+//                 margin-bottom: 4px;
+
+//                 .skeleton-line {
+//                   background-color: #e0e0e0;
+//                   border-radius: 4px;
+//                 }
+//               }
+
+//               .job-meta {
+//                 color: #666;
+//                 display: flex;
+//                 gap: 8px;
+//                 flex-wrap: wrap;
+
+//                 .salary {
+//                   color: #2e7d32;
+
+//                   .skeleton-line {
+//                     background-color: #e0e0e0;
+//                     border-radius: 4px;
+//                   }
+//                 }
+
+//                 .remote {
+//                   font-size: 12px;
+
+//                   .skeleton-line {
+//                     background-color: #e0e0e0;
+//                     border-radius: 4px;
+//                   }
+//                 }
+//               }
+//             }
+//           }
+
+//           .job-footer {
+//             display: flex;
+//             justify-content: space-between;
+//             align-items: center;
+
+//             .posted-date {
+//               color: #8e9cb2;
+//               font-size: 12px;
+
+//               .skeleton-line {
+//                 background-color: #e0e0e0;
+//                 border-radius: 4px;
+//               }
+//             }
+
+//             .apply-btn {
+//               background-color: var(--primary-color);
+//               color: #fff;
+//               padding: 6px 12px;
+//               border: none;
+//               border-radius: 4px;
+//               cursor: pointer;
+
+//               &:hover {
+//                 opacity: 0.9;
+//               }
+
+//               .skeleton-line {
+//                 background-color: #e0e0e0;
+//                 border-radius: 4px;
+//                 height: 100%;
+//                 width: 100%;
+//                 display: block;
+//               }
+//             }
+//           }
+//         }
+
+//         .skeleton-line {
+//           &.tiny {
+//             width: 40px;
+//             height: 12px;
+//           }
+
+//           &.small {
+//             width: 80px;
+//             height: 12px;
+//           }
+
+//           &.medium {
+//             width: 120px;
+//             height: 16px;
+//           }
+//         }
+//       }
+//     }
+
+//     .see-all-link {
+//       display: flex;
+//       align-items: center;
+//       justify-content: center;
+//       margin-top: 20px;
+//       color: #000;
+//       text-decoration: none;
+
+//       .see-all-icon {
+//         width: 18px;
+//         height: 18px;
+//         margin-left: 8px;
+//       }
+
+//       &:hover {
+//         text-decoration: underline;
+//       }
+//     }
+//   }
+// }
+
+// // Mobile and Desktop Media Queries
+// @media (max-width: 767px) {
+//   .job-grid {
+//     grid-template-columns: 1fr !important;
+//   }
+
+//   .job-card {
+//     .job-details {
+//       flex-direction: column;
+//       align-items: flex-start;
+
+//       .company-logo {
+//         margin-bottom: 8px;
+//       }
+//     }
+//   }
+// }
+
+// @media (min-width: 768px) {
+//   .job-grid {
+//     grid-template-columns: repeat(2, 1fr) !important;
+//   }
+// }
+
+// @media (min-width: 1024px) {
+//   .job-grid {
+//     grid-template-columns: repeat(3, 1fr) !important;
+//   }
+// }
+
+// // Skeleton Animation
+// @keyframes pulse {
+//   0% {
+//     opacity: 1;
+//   }
+//   50% {
+//     opacity: 0.5;
+//   }
+//   100% {
+//     opacity: 1;
+//   }
+// }
+
+// .skeleton-line,
+// .skeleton-block {
+//   animation: pulse 1.5s infinite;
+// }
+
+// Define primary color variable (default to the original color from HTML)
+$primary-color: #ba324f;
+:root {
+  --primary-color: #{$primary-color};
+}
+
+// Override Angular Material theme to use custom styles
+.custom-tab-group {
+  .mat-tab-label {
+    height: auto !important;
+    min-width: 0 !important;
+    padding: 0 16px !important;
+    opacity: 1 !important;
+    color: #000 !important;
+    font-weight: bold !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+
+    &.mat-tab-label-active {
+      background-color: #f5f5f5 !important;
+      border-radius: 4px !important;
+    }
+
+    .tab-icon {
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  .mat-tab-body-content {
+    padding: 16px 0 !important;
+  }
+}
+
+.job-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+
+  .job-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 16px;
+  }
+
+  .description {
+    color: #666;
+    margin-bottom: 16px;
+  }
+
+  .tab-content {
+    margin-top: 2rem;
+    .skeleton-grid,
+    .job-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      min-height: 600px; /* Set a default height to reserve space */
+      height: 100%; /* Ensure it takes full height of parent */
+      align-content: start; /* Align items at the start to avoid stretching */
+
+      @media (min-width: 768px) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      @media (min-width: 1024px) {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .job-card,
+    .skeleton-grid app-skeleton-loader {
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      cursor: pointer;
+      height: 250px; /* Fixed height for job cards and skeleton placeholders */
+      display: flex;
+      flex-direction: column;
+    }
+
+    .job-card {
+      .job-card-content {
+        padding: 16px;
+        position: relative;
+        flex-grow: 1; /* Ensure content takes full height */
+        display: flex;
+        flex-direction: column;
+
+        .job-tags {
+          display: flex;
+          align-items: center;
+          margin-bottom: 8px;
+
+          .match-tag {
+            background-color: #1976d2;
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+
+            .match-icon {
+              width: 12px;
+              height: 14px;
+            }
+          }
+
+          .urgent-tag {
+            background-color: #d32f2f;
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-left: 8px;
+          }
+        }
+
+        .bookmark-container {
+          position: absolute;
+          top: 14px;
+          left: 14px;
+          z-index: 1;
+
+          .bookmark-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+
+            svg {
+              fill: #000;
+            }
+          }
+        }
+
+        .job-details {
+          display: flex;
+          gap: 16px;
+          margin-bottom: 16px;
+          flex-grow: 1; /* Ensure job-details takes available space */
+
+          .company-logo {
+            width: 48px;
+            height: 48px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+          }
+
+          .job-info {
+            .job-title-link {
+              font-size: 18px;
+              font-weight: bold;
+              color: #000;
+              text-decoration: none;
+              margin-bottom: 4px;
+              display: block;
+
+              &:hover {
+                text-decoration: underline;
+              }
+            }
+
+            .company-name {
+              color: #000;
+              margin-bottom: 4px;
+            }
+
+            .job-meta {
+              color: #666;
+              display: flex;
+              gap: 8px;
+              flex-wrap: wrap;
+
+              .salary {
+                color: #2e7d32;
+              }
+
+              .remote {
+                font-size: 12px;
+              }
+            }
+          }
+        }
+
+        .job-footer {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+
+          .posted-date {
+            color: #8e9cb2;
+            font-size: 12px;
+          }
+
+          .apply-btn {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+
+            &:hover {
+              opacity: 0.9;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .see-all-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    color: #000;
+    text-decoration: none;
+
+    .see-all-icon {
+      width: 18px;
+      height: 18px;
+      margin-left: 8px;
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Mobile and Desktop Media Queries
+@media (max-width: 767px) {
+  .job-grid,
+  .skeleton-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .job-card {
+    .job-details {
+      flex-direction: column;
+      align-items: flex-start;
+
+      .company-logo {
+        margin-bottom: 8px;
+      }
+    }
+  }
+}
+
+@media (min-width: 768px) {
+  .job-grid,
+  .skeleton-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .job-grid,
+  .skeleton-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+// Skeleton Animation
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.skeleton-line,
+.skeleton-block {
+  animation: pulse 1.5s infinite;
+}

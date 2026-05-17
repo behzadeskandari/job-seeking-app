@@ -1,0 +1,22 @@
+<mat-form-field
+(change)="onChange($event)"
+[ngStyle]="ngStyleFormField"
+[appearance]="fill" [formGroup]="form"
+ class="form-controlInput pt-3"
+ [ngClass]="ngClass"
+ >
+  <mat-label [ngStyle]="ngStyleLabel">{{ label | translate }}</mat-label>
+  <input
+    [ngStyle]="ngStyleInput"
+    matInput
+    [formControlName]="controlName"
+    [type]="type"
+    [required]="required"
+    [placeholder]="label | translate"
+  >
+  <mat-error
+  [ngStyle]="ngStyleError"
+  *ngIf="form.get(controlName)?.invalid && form.get(controlName)?.touched">
+    {{ errorMessage | translate }}
+  </mat-error>
+</mat-form-field>

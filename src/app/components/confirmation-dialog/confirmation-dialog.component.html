@@ -1,0 +1,10 @@
+ <div class="mb-3 text-center">
+        <label class="mb-1 text-center" for="predefined">{{message}}</label>
+        <label class="mb-1 text-center" for="predefined">{{continue}}</label>
+        <mat-chip-listbox  class="text-center-text" id="predefined" name="predefined" aria-label="Predefined options">
+          <mat-chip-option *ngFor="let pre of predefined" (click)="addSelected(pre.name)" class="mg-auto"
+            [color]="isSelected(pre.name) ? 'primary' : undefined" [selected]="isSelected(pre.name)">
+            <span class="text-center-text">{{pre.name}}</span>
+          </mat-chip-option>
+        </mat-chip-listbox>
+      </div>

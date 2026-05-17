@@ -5,7 +5,7 @@ import { MatSidenavContent } from "@angular/material/sidenav";
 import { MatToolbar } from "@angular/material/toolbar";
 import { MatIcon } from "@angular/material/icon";
 import { RouterOutlet } from "@angular/router";
-import { MaterialModules } from './../../features/auth/material.module';
+import { MaterialModules } from '../../features/material.module';
 
 
 
